@@ -1,0 +1,37 @@
+/* Global styles for the toast - these will be applied via the Angular Material theme */
+::ng-deep {
+  .mat-snack-bar-container {
+    min-width: 320px !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+    border-radius: 8px !important;
+    
+    &.toast-success {
+      background-color: #4caf50;
+      color: white;
+    }
+    
+    &.toast-error {
+      background-color: #f44336;
+      color: white;
+    }
+    
+    &.toast-info {
+      background-color: #2196f3;
+      color: white;
+    }
+    
+    &.toast-warning {
+      background-color: #ff9800;
+      color: white;
+    }
+    
+    .mat-simple-snack-bar-content {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    
+    .mat-simple-snackbar-action {
+      color: white;
+    }
+  }
+}

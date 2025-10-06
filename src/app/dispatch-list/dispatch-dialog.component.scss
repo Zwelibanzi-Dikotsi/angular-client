@@ -1,0 +1,38 @@
+.dispatch-dialog {
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .error-message {
+    display: flex;
+    align-items: center;
+    color: #f44336;
+    background-color: rgba(244, 67, 54, 0.1);
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+
+    mat-icon {
+      margin-right: 8px;
+    }
+  }
+
+  .loading {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}

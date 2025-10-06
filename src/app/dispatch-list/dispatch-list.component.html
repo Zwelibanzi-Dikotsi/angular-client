@@ -1,0 +1,69 @@
+<div class="dispatch-list-container">
+  <div class="header">
+    <h2>Dispatches</h2>
+    <button mat-raised-button color="primary" (click)="createNewDispatch()">
+      <mat-icon>add</mat-icon>
+      Create Dispatch
+    </button>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">Loading dispatches...</div>
+  
+  <div class="error" *ngIf="errorMessage">
+    <mat-icon>error</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" *ngIf="dataSource.length && !isLoading">
+    <!-- Dispatch Date Column -->
+    <ng-container matColumnDef="dispatchDate">
+      <th mat-header-cell *matHeaderCellDef> Dispatch Date </th>
+      <td mat-cell *matCellDef="let element"> {{element.dispatchDate | date:'short'}} </td>
+    </ng-container>
+
+    <!-- Destination Column -->
+    <ng-container matColumnDef="destination">
+      <th mat-header-cell *matHeaderCellDef> Destination </th>
+      <td mat-cell *matCellDef="let element"> {{element.destination || 'N/A'}} </td>
+    </ng-container>
+
+    <!-- Driver Name Column -->
+    <ng-container matColumnDef="driverName">
+      <th mat-header-cell *matHeaderCellDef> Driver </th>
+      <td mat-cell *matCellDef="let element"> {{element.driverName || 'N/A'}} </td>
+    </ng-container>
+
+    <!-- Item Count Column -->
+    <ng-container matColumnDef="itemCount">
+      <th mat-header-cell *matHeaderCellDef> Items </th>
+      <td mat-cell *matCellDef="let element"> {{getItemCount(element)}} </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button (click)="viewDispatch(element)" title="View Details">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button mat-icon-button (click)="editDispatch(element)" title="Edit">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteDispatch(element)" title="Delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div class="no-data" *ngIf="!dataSource.length && !isLoading && !errorMessage">
+    <mat-icon>local_shipping</mat-icon>
+    <p>No dispatches found.</p>
+    <button mat-raised-button color="primary" (click)="createNewDispatch()">
+      Create First Dispatch
+    </button>
+  </div>
+</div>

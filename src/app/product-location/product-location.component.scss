@@ -1,0 +1,24 @@
+.product-location-container {
+  padding: 2rem;
+}
+
+.bin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.bin-table th, .bin-table td {
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.bin-table th {
+  background: #f5f5f5;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}

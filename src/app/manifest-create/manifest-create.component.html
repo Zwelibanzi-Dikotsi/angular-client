@@ -1,0 +1,34 @@
+<h2>Create Manifest</h2>
+<form [formGroup]="manifestForm" (ngSubmit)="dispatch()" class="manifest-form">
+    <div class="form-fields">
+        <mat-form-field appearance="fill" style="width: 100%;">
+            <mat-label>Manifest ID</mat-label>
+            <input matInput id="manifestId" formControlName="manifestId" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" style="width: 100%;">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="picker" id="date" formControlName="date" />
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" style="width: 100%;">
+            <mat-label>Products</mat-label>
+            <mat-select id="products" formControlName="products" multiple>
+                <mat-option *ngFor="let product of products" [value]="product.id">
+                    {{ product.name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="manifestForm.invalid" style="width: 100%;">
+            Dispatch
+        </button>
+    </div>
+
+    <div *ngIf="dispatched" class="success" style="margin-top: 16px;">
+        <mat-icon color="primary">check_circle</mat-icon>
+        Products dispatched successfully!
+    </div>
+</form>

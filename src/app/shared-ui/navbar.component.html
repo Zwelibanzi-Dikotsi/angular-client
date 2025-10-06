@@ -1,0 +1,66 @@
+<nav class="navbar navbar-expand-lg bg-primary">
+  <div class="container-fluid">
+    <!-- Menu Button (Mobile Only) -->
+    <button class="navbar-toggler text-white border-0 d-lg-none me-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" *ngIf="isLoggedIn()">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Logo -->
+    <a class="navbar-brand text-white d-flex align-items-center" [routerLink]="isLoggedIn() ? '/dashboard' : '/login'">
+      <i class="fas fa-warehouse me-2"></i>
+      <span>Warehouse Management</span>
+    </a>
+    
+    <!-- Navigation Links - Only show when logged in -->
+    <div class="collapse navbar-collapse" id="navbarNav" *ngIf="isLoggedIn()">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link text-white dropdown-toggle" role="button">
+            Products
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/product-capture">Add Product</a></li>
+            <li><a class="dropdown-item" routerLink="/product-list">Product List</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/receiving-list" routerLinkActive="active">Receiving</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/dispatch-list" routerLinkActive="active">Dispatch</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/warehouse-locations" routerLinkActive="active">Locations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/manifests" routerLinkActive="active">Manifests</a>
+        </li>
+      </ul>
+    </div>
+    
+    <!-- Auth Links - Show when not logged in -->
+    <div class="d-flex align-items-center" *ngIf="!isLoggedIn()">
+      <a class="btn btn-outline-light me-2" routerLink="/login">Login</a>
+      <a class="btn btn-light" routerLink="/register">Register</a>
+    </div>
+    
+    <!-- Profile Section - Only show when logged in -->
+    <div class="d-flex align-items-center" *ngIf="isLoggedIn()">
+      <!-- User Profile -->
+      <div class="dropdown">
+        <a class="dropdown-toggle text-decoration-none text-white d-flex align-items-center" role="button">
+          <i class="fas fa-user-circle me-2" style="font-size: 1.5rem;"></i>
+          <span>{{ currentUser?.email || 'User' }}</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><div class="dropdown-header">{{ currentUser?.email || 'User' }}<br><small class="text-muted">Warehouse User</small></div></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" (click)="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

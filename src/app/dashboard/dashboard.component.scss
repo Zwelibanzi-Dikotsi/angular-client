@@ -1,0 +1,298 @@
+.dashboard-container {
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 64px); // Adjust based on your navbar height
+}
+
+// KPI cards styling
+.dashboard-kpi-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  margin-bottom: 16px;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  mat-card-content {
+    padding: 16px;
+  }
+  
+  .mat-mdc-card-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    
+    // Ensure the button container grows to push buttons to bottom
+    > div:last-child {
+      margin-top: auto;
+    }
+  }
+}
+
+// KPI icon containers
+.kpi-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bg-light-primary {
+  background-color: rgba(63, 81, 181, 0.1);
+}
+
+.bg-light-warn {
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+.bg-light-accent {
+  background-color: rgba(255, 64, 129, 0.1);
+}
+
+.bg-light-success {
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+// Chart placeholder styling
+.chart-container {
+  min-height: 300px;
+  margin: 20px 10px;
+  
+  .chart-placeholder {
+    height: 300px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+  }
+  
+  .chart-icon {
+    font-size: 48px;
+    height: 48px;
+    width: 48px;
+    color: #ddd;
+  }
+}
+
+// Action buttons styling
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// Small icon for trends
+.small-icon {
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+  vertical-align: text-bottom;
+  margin-right: 4px;
+}
+
+// Animation classes
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Table styling
+.table-responsive {
+  overflow-x: auto;
+  
+  table {
+    width: 100%;
+  }
+  
+  th {
+    font-weight: 500;
+    color: #6c757d;
+  }
+  
+  tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    
+    &:hover {
+      background-color: rgba(63, 81, 181, 0.05);
+    }
+  }
+}
+
+// List styling improvements
+.manifest-list, .notification-list {
+  mat-list-item {
+    height: auto;
+    margin-bottom: 8px;
+    
+    &::ng-deep {
+      .mdc-list-item__primary-text {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
+      }
+      
+      .mdc-list-item__secondary-text {
+        margin-top: 4px;
+      }
+    }
+  }
+}
+
+.notification-list {
+  .notification-content {
+    width: 100%;
+  }
+  
+  .notification-title {
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  
+  .notification-time {
+    font-size: 12px;
+  }
+}
+
+// Mat-chip improvements
+mat-chip-set {
+  display: inline-flex;
+}
+
+mat-chip {
+  font-size: 12px;
+  height: 24px !important;
+  min-height: 24px !important;
+  
+  &::ng-deep .mdc-evolution-chip__text-label {
+    padding: 0 6px;
+  }
+}
+
+// Responsive improvements
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px !important;
+  }
+  
+  .chart-container {
+    min-height: 200px;
+    
+    .chart-placeholder {
+      height: 200px;
+    }
+  }
+  
+  // Fix alignment on small screens
+  .d-flex {
+    &.justify-content-between {
+      flex-direction: column;
+      
+      @media (min-width: 576px) {
+        flex-direction: row;
+      }
+    }
+  }
+  
+  mat-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    .ms-auto {
+      margin-left: 0 !important;
+      margin-top: 8px;
+    }
+  }
+  
+  // Adjust button spacing on mobile
+  .action-button {
+    margin-bottom: 8px;
+  }
+}
+
+// Ensure consistent card heights and alignment
+.dashboard-kpi-card {
+  // ...existing code...
+  
+  .mat-mdc-card-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    
+    // Ensure the button container grows to push buttons to bottom
+    > div:last-child {
+      margin-top: auto;
+    }
+  }
+}
+
+// Fix text alignment and spacing
+.text-center {
+  text-align: center !important;
+}
+
+.d-block {
+  display: block !important;
+}
+
+// Ensure proper stat item alignment
+.stat-item {
+  text-align: center;
+  padding: 1rem;
+  
+  h4 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+  
+  p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+  }
+}
+
+// Fix mat-card-header alignment
+mat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  
+  mat-card-title {
+    margin: 0;
+    flex-grow: 1;
+  }
+  
+  button {
+    margin-left: auto;
+  }
+}
+
+// Improve list item alignment
+mat-list-item {
+  .mat-mdc-list-item-content {
+    align-items: flex-start !important;
+  }
+}
+
+// Fix chip alignment
+mat-chip-set {
+  align-items: center;
+  
+  mat-chip {
+    margin-right: 8px;
+  }
+}
